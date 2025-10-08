@@ -1,104 +1,233 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revisão de Oração</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JCA - Juventude Cristã em Ação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      background: #1a4ba0; /* Azul de fundo */
-      color: #333;
-      margin: 0;
-      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f3f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 0;
+      color: #1a1a1a;
     }
-    h1 {
+    .card {
+      width: 360px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      background-color: #0047A3;
+      color: white;
       text-align: center;
-      color: #ffffff; /* Título branco */
-      margin-bottom: 30px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 14px;
     }
-    .citacoes, .bloco {
-      background: #fff;
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+    .image-placeholder {
+      text-align: center;
+      color: #d62839;
+      font-weight: 600;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
     }
-    h2 {
-      color: #1a4ba0;
-      margin-top: 0;
+    details {
+      border-bottom: 1px solid #eee;
+      transition: all 0.3s ease;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #0047A3;
+    }
+    details[open] summary {
+      background-color: #f0f6ff;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    .nested {
+      margin-left: 18px;
+      border-left: 2px solid #c5dbff;
+      padding-left: 10px;
+      background-color: #fafcff;
+    }
+    .nested summary {
+      color: #222;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 14px;
+    }
+    .nested p {
+      padding: 0 16px 12px;
+      font-size: 13px;
+      color: #444;
+    }
+    .section-content {
+      padding: 0 16px 16px;
+      font-size: 13px;
+      color: #333;
     }
     textarea {
       width: 100%;
-      height: 200px;
-      padding: 10px;
-      font-size: 16px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      outline: none;
-      resize: vertical;
-      background: #fff;
-      color: #000;
-      box-shadow: inset 0px 2px 4px rgba(0,0,0,0.1);
-    }
-    button {
-      margin-top: 10px;
-      padding: 10px 15px;
-      font-size: 16px;
-      border: none;
+      min-height: 80px;
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid #c5dbff;
       border-radius: 8px;
-      background: #1a4ba0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      resize: vertical;
+    }
+    button.save-btn {
+      background-color: #0047A3;
       color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
       cursor: pointer;
+      transition: background 0.3s;
     }
-    button:hover {
-      background: #13387a;
+    button.save-btn:hover {
+      background-color: #00347A;
     }
-    .msg {
-      margin-top: 10px;
-      color: green;
-      font-size: 14px;
+    .saved-message {
+      color: #0047A3;
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
     }
   </style>
 </head>
 <body>
+  <div class="card">
+    <div class="header">JCA - JUVENTUDE CRISTÃ EM AÇÃO</div>
+    <div class="image-placeholder">AQUI TERÁ UMA IMAGEM</div>
 
-  <h1>Revisão de Oração</h1>
+    <details>
+      <summary>1. Passos para oração</summary>
+      <p style="padding: 0 18px 14px; font-size: 14px; color: #333;">Conteúdo breve sobre os passos da oração.</p>
+    </details>
 
-  <div class="citacoes">
-    <h2>Citações do Retiro</h2>
-    <p>📖 "Em tudo amar e servir." – Santo Inácio de Loyola</p>
-    <p>📖 "Seja feita a Tua vontade." – Mt 6,10</p>
-    <p>🎵 Cântico: "Vem, Espírito Santo, enche os corações dos teus fiéis..."</p>
-  </div>
+    <details>
+      <summary>2. Colocações</summary>
+      <div class="nested">
 
-  <div class="bloco">
-    <h2>Suas Anotações</h2>
-    <textarea id="blocoNotas" placeholder="Escreva aqui suas reflexões..."></textarea>
-    <br>
-    <button onclick="salvarNotas()">Salvar</button>
-    <div class="msg" id="msg"></div>
+        <!-- Subitem Modelo -->
+        <details>
+          <summary>2.1 O pecado</summary>
+          <div class="section-content">
+            <p><strong>Reflexão do padre:</strong><br>“Texto fictício: O pecado é tudo aquilo que nos afasta de Deus e do seu amor. Ele se manifesta de formas sutis e profundas…”</p>
+            <p><strong>Passagem bíblica:</strong><br>Romanos 3:23 – “Todos pecaram e estão destituídos da glória de Deus.”</p>
+            <p><strong>Música para reflexão:</strong><br>“Música exemplo - Caminho de volta”</p>
+
+            <label for="reflexao-21"><strong>Sua reflexão pessoal:</strong></label>
+            <textarea id="reflexao-21" placeholder="Escreva aqui o que você sentiu..."></textarea>
+            <button class="save-btn" onclick="salvarReflexao('21')">Salvar reflexão</button>
+            <div class="saved-message" id="msg-21">✅ Reflexão salva!</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>2.2 Análise dos pecados</summary>
+          <div class="section-content">
+            <p><strong>Reflexão do padre:</strong><br>“Texto fictício: Reconhecer nossos pecados é o primeiro passo para a conversão verdadeira…”</p>
+            <p><strong>Passagem bíblica:</strong><br>Salmo 51:10 – “Cria em mim um coração puro, ó Deus, e renova dentro de mim um espírito estável.”</p>
+            <p><strong>Música para reflexão:</strong><br>“Música exemplo - Misericórdia Senhor”</p>
+
+            <label for="reflexao-22"><strong>Sua reflexão pessoal:</strong></label>
+            <textarea id="reflexao-22" placeholder="Escreva aqui o que você sentiu..."></textarea>
+            <button class="save-btn" onclick="salvarReflexao('22')">Salvar reflexão</button>
+            <div class="saved-message" id="msg-22">✅ Reflexão salva!</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>2.3 Para onde estou indo e para quê?</summary>
+          <div class="section-content">
+            <p><strong>Reflexão do padre:</strong><br>“Texto fictício: A vida cristã precisa de direção. Saber para onde vamos nos aproxima do propósito divino…”</p>
+            <p><strong>Passagem bíblica:</strong><br>Provérbios 3:6 – “Reconhece o Senhor em todos os teus caminhos, e ele endireitará as tuas veredas.”</p>
+            <p><strong>Música para reflexão:</strong><br>“Música exemplo - Guia-me Senhor”</p>
+
+            <label for="reflexao-23"><strong>Sua reflexão pessoal:</strong></label>
+            <textarea id="reflexao-23" placeholder="Escreva aqui o que você sentiu..."></textarea>
+            <button class="save-btn" onclick="salvarReflexao('23')">Salvar reflexão</button>
+            <div class="saved-message" id="msg-23">✅ Reflexão salva!</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>2.4 Regras de discernimento</summary>
+          <div class="section-content">
+            <p><strong>Reflexão do padre:</strong><br>“Texto fictício: O discernimento é a arte de escutar Deus nas pequenas decisões…”</p>
+            <p><strong>Passagem bíblica:</strong><br>Tiago 1:5 – “Se algum de vós tem falta de sabedoria, peça-a a Deus…”</p>
+            <p><strong>Música para reflexão:</strong><br>“Música exemplo - Tua voz”</p>
+
+            <label for="reflexao-24"><strong>Sua reflexão pessoal:</strong></label>
+            <textarea id="reflexao-24" placeholder="Escreva aqui o que você sentiu..."></textarea>
+            <button class="save-btn" onclick="salvarReflexao('24')">Salvar reflexão</button>
+            <div class="saved-message" id="msg-24">✅ Reflexão salva!</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>2.5 Repetição e regras de discernimento</summary>
+          <div class="section-content">
+            <p><strong>Reflexão do padre:</strong><br>“Texto fictício: Repetir a escuta de Deus nos treina a tomar decisões mais alinhadas ao seu querer…”</p>
+            <p><strong>Passagem bíblica:</strong><br>Salmo 119:105 – “Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”</p>
+            <p><strong>Música para reflexão:</strong><br>“Música exemplo - Tua palavra”</p>
+
+            <label for="reflexao-25"><strong>Sua reflexão pessoal:</strong></label>
+            <textarea id="reflexao-25" placeholder="Escreva aqui o que você sentiu..."></textarea>
+            <button class="save-btn" onclick="salvarReflexao('25')">Salvar reflexão</button>
+            <div class="saved-message" id="msg-25">✅ Reflexão salva!</div>
+          </div>
+        </details>
+
+      </div>
+    </details>
+
+    <details>
+      <summary>3. Hora eucarística</summary>
+      <p style="padding: 0 18px 14px; font-size: 14px; color: #333;">Momento de adoração e comunhão espiritual.</p>
+    </details>
   </div>
 
   <script>
-    const textarea = document.getElementById("blocoNotas");
-    const msg = document.getElementById("msg");
+    // Carrega reflexões salvas ao abrir
+    document.addEventListener('DOMContentLoaded', () => {
+      ['21','22','23','24','25'].forEach(id => {
+        const saved = localStorage.getItem('reflexao-' + id);
+        if (saved) {
+          document.getElementById('reflexao-' + id).value = saved;
+        }
+      });
+    });
 
-    // Carregar notas salvas
-    window.onload = () => {
-      const notas = localStorage.getItem("minhasNotas");
-      if (notas) {
-        textarea.value = notas;
-      }
-    };
-
-    // Salvar notas no LocalStorage
-    function salvarNotas() {
-      localStorage.setItem("minhasNotas", textarea.value);
-      msg.innerText = "✅ Anotações salvas no seu dispositivo!";
-      setTimeout(() => { msg.innerText = ""; }, 2000);
+    function salvarReflexao(id) {
+      const textarea = document.getElementById('reflexao-' + id);
+      const msg = document.getElementById('msg-' + id);
+      localStorage.setItem('reflexao-' + id, textarea.value);
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2000);
     }
   </script>
-
 </body>
 </html>
+
+
